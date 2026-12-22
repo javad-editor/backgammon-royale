@@ -1,5 +1,9 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+import fastifyStatic from "@fastify/static";
 import { Server as SocketIOServer } from "socket.io";
 import {
   getEngineHealth,
@@ -9,10 +13,18 @@ import {
 import { RoomManager } from "./roomManager.ts";
 
 const PORT = Number(process.env.PORT ?? 4000);
-const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN ?? "http://localhost:5173")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const CLIENT_ORIGINS = [
+  ...(process.env.CLIENT_ORIGIN ?? "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+  ...(process.env.RAILWAY_PUBLIC_DOMAIN
+    ? [`https://${process.env.RAILWAY_PUBLIC_DOMAIN}`]
+    : []),
+];
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDistPath = path.resolve(__dirname, "../../client/dist");
 
 const app = Fastify({ logger: true });
 
@@ -29,11 +41,6 @@ const io = new SocketIOServer<ClientToServerEvents, ServerToClientEvents>(app.se
 });
 
 const roomManager = new RoomManager({
-  onEmitEmote(socketIds, payload) {
-    for (const sid of socketIds) {
-      io.to(sid).emit("room:emote", payload);
-    }
-  },
   onEmitRoomState(socketIds, snapshot) {
     for (const sid of socketIds) {
       io.to(sid).emit("room:state", snapshot);
@@ -50,6 +57,11 @@ const roomManager = new RoomManager({
   onEmitQueueStatus(socketId, payload) {
     io.to(socketId).emit("queue:status", payload);
   },
+  onEmitEmote(socketIds, payload) {
+    for (const sid of socketIds) {
+      io.to(sid).emit("room:emote", payload);
+    }
+  },
 });
 
 app.get("/health", async () => ({
@@ -58,6 +70,20 @@ app.get("/health", async () => ({
   ...roomManager.getMetrics(),
   timestamp: new Date().toISOString(),
 }));
+
+if (existsSync(clientDistPath)) {
+  await app.register(fastifyStatic, {
+    root: clientDistPath,
+    prefix: "/",
+  });
+
+  app.setNotFoundHandler((req, reply) => {
+    if (req.url.startsWith("/socket.io") || req.url.startsWith("/health")) {
+      return reply.code(404).send({ error: "Not Found" });
+    }
+    return reply.sendFile("index.html");
+  });
+}
 
 io.on("connection", (socket) => {
   app.log.info({ socketId: socket.id }, "Client connected");

@@ -14,7 +14,11 @@ import type {
 const ACTIVE_ROOM_STORAGE_KEY = "bg_royale_active_room_v1";
 const SERVER_URL =
   (import.meta.env.VITE_SERVER_URL as string | undefined)?.trim() ||
-  "http://localhost:4000";
+  (import.meta.env.DEV
+    ? "http://localhost:4000"
+    : typeof window !== "undefined"
+      ? window.location.origin
+      : "http://localhost:4000");
 
 type TypedSocket = Socket<ServerToClientEvents, ClientToServerEvents>;
 
