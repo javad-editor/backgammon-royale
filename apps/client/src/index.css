@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Matte Obsidian (App Surfaces) */
+  --color-obsidian-950: #090b0a;
+  --color-obsidian-900: #111513;
+  --color-obsidian-800: #1a201d;
+  --color-obsidian-700: #262e2a;
+
+  /* Deep Emerald (Felt Playing Surface) */
+  --color-emerald-950: #071e17;
+  --color-emerald-900: #0c3126;
+  --color-emerald-800: #124737;
+  --color-emerald-700: #195e49;
+
+  /* Rich Walnut (Board Frame & Wood Accents) */
+  --color-walnut-950: #1a0f09;
+  --color-walnut-900: #2a180e;
+  --color-walnut-800: #3d2415;
+  --color-walnut-700: #56341f;
+
+  /* Brushed Gold (Luxury Highlights & Valid Moves) */
+  --color-gold-600: #b0883b;
+  --color-gold-500: #cfa553;
+  --color-gold-400: #e2be74;
+  --color-gold-300: #f0d79e;
+  --color-gold-200: #f8e9c6;
+
+  /* Warm Ivory (Typography & Light Checkers) */
+  --color-ivory-300: #c5bfb2;
+  --color-ivory-200: #e2ddd2;
+  --color-ivory-100: #f5f1e8;
+
+  /* Shadows */
+  --shadow-luxury-card: 0 20px 50px -15px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-cabinet: 0 32px 80px -20px rgba(0, 0, 0, 0.9), 0 8px 24px -8px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(240, 215, 158, 0.22), inset 0 -2px 6px rgba(0, 0, 0, 0.7);
+  --shadow-felt-well: inset 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 -4px 12px rgba(0, 0, 0, 0.45), inset 4px 0 12px rgba(0, 0, 0, 0.35), inset -4px 0 12px rgba(0, 0, 0, 0.35);
+  --shadow-checker: 0 4px 8px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.65);
+  --shadow-gold-glow: 0 0 24px -4px rgba(207, 165, 83, 0.45);
+}
+
+@layer utilities {
+  .surface-felt {
+    background-color: #0b2d23;
+    background-image:
+      radial-gradient(ellipse at 50% 42%, rgba(25, 94, 73, 0.52) 0%, rgba(11, 45, 35, 0.85) 60%, rgba(5, 21, 16, 0.98) 100%),
+      repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.014) 0px,
+        rgba(255, 255, 255, 0.014) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(0, 0, 0, 0.05) 0px,
+        rgba(0, 0, 0, 0.05) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+  }
+
+  .surface-walnut {
+    background-color: #2b180e;
+    background-image:
+      linear-gradient(155deg, rgba(98, 60, 34, 0.38) 0%, rgba(42, 24, 14, 0.25) 45%, rgba(20, 11, 6, 0.65) 100%),
+      repeating-linear-gradient(
+        92deg,
+        rgba(255, 224, 180, 0.028) 0px,
+        rgba(255, 224, 180, 0.028) 2px,
+        rgba(0, 0, 0, 0.09) 2px,
+        rgba(0, 0, 0, 0.09) 5px,
+        transparent 5px,
+        transparent 11px
+      );
+  }
+
+  .surface-walnut-vertical {
+    background-color: #26160d;
+    background-image:
+      linear-gradient(90deg, #170d07 0%, #3a2214 28%, #4d2e1b 50%, #351f12 72%, #170d07 100%),
+      repeating-linear-gradient(
+        180deg,
+        rgba(255, 224, 180, 0.02) 0px,
+        rgba(255, 224, 180, 0.02) 1px,
+        rgba(0, 0, 0, 0.07) 1px,
+        rgba(0, 0, 0, 0.07) 4px
+      );
+  }
+
+  .surface-brass {
+    background: linear-gradient(180deg, #e8c982 0%, #c69a47 35%, #8f6b29 65%, #d6b162 100%);
+  }
+
+  .surface-glass {
+    background: rgba(15, 19, 17, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .checker-ivory {
+    background: radial-gradient(circle at 34% 28%, #fffdf8 0%, #f1ebdd 42%, #d8ceb9 78%, #b2a58c 100%);
+    box-shadow:
+      0 4px 8px rgba(0, 0, 0, 0.52),
+      0 1px 2px rgba(0, 0, 0, 0.65),
+      inset 0 2px 3px rgba(255, 255, 255, 0.85),
+      inset 0 -3px 5px rgba(74, 62, 44, 0.42);
+  }
+
+  .checker-obsidian {
+    background: radial-gradient(circle at 34% 28%, #454e49 0%, #202522 40%, #0d100e 82%, #050706 100%);
+    box-shadow:
+      0 4px 9px rgba(0, 0, 0, 0.65),
+      0 1px 2px rgba(0, 0, 0, 0.75),
+      inset 0 1.5px 3px rgba(255, 255, 255, 0.2),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.82);
+  }
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
